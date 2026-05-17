@@ -1,0 +1,378 @@
+
+
+.games-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e0e0e0;
+  flex-shrink: 0; /* Prevent header from shrinking */
+}
+
+.games-header-left {
+  display: flex;
+  align-items: center;
+}
+
+.games-header h2 {
+  margin: 0;
+  color: #333;
+  font-size: 1.5em;
+}
+
+.device-info-bar {
+  display: flex;
+  align-items: center;
+}
+
+.connected-device {
+  margin-right: 16px;
+  font-size: 0.9em;
+  color: #3c4043;
+}
+
+.device-warning {
+  color: #d93025;
+  font-size: 0.9em;
+}
+
+.games-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e0e0e0;
+  flex-shrink: 0; /* Prevent toolbar from shrinking */
+}
+
+.games-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.last-synced {
+  color: var(--colorNeutralForeground2);
+  font-size: 0.9em;
+}
+
+.game-count {
+  color: var(--colorNeutralForeground2);
+  font-size: 0.9em;
+}
+
+.loading-indicator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  color: var(--colorNeutralForeground2);
+}
+
+.no-games-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  color: var(--colorNeutralForeground2);
+  text-align: center;
+}
+
+.error-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  color: var(--colorPaletteRedForegroundInverted);
+  text-align: center;
+}
+
+.games-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto; /* Make list scrollable */
+  flex-grow: 1; /* Allow list to grow */
+}
+
+
+.game-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.game-details-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.download-progress {
+  margin: 20px 0;
+  padding: 10px;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar {
+  height: 8px;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: #1a73e8;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 0.8em;
+  color: var(--colorNeutralForeground2);
+  text-align: center;
+}
+
+/* TanStack Table Styles */
+.games-container-table {
+  border-radius: 4px;
+  padding: 16px;
+  flex-grow: 1; /* Allow container to grow */
+  overflow: hidden; /* Hide overflow to allow inner scrolling */
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--colorNeutralForeground2);
+}
+
+.games-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  /* move to the right */
+  margin-left: auto;
+}
+
+.table-wrapper {
+  overflow-y: auto; /* Make table body scrollable */
+  flex-grow: 1;
+  margin-top: 8px;
+  border: 1px solid var(--colorNeutralForeground2);
+  border-radius: 4px;
+  position: relative; /* Added: Needed for absolute positioning of children like popover */
+}
+
+.games-table {
+  width: 100%;
+  border-collapse: collapse;
+  /* Ensure fixed layout is active */
+  table-layout: fixed;
+}
+
+.games-table tbody {
+  /* Required for virtualizer absolute positioning context */
+  position: relative;
+}
+
+.games-table th,
+.games-table td {
+  /* Remove border-bottom */
+  /* border-bottom: 1px solid #e0e0e0; */
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 13px;
+  vertical-align: middle;
+  transition: background-color 0.2s;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.games-table td {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.games-table th {
+  /* background-color: #f8f9fa; */
+  font-weight: 500;
+  color: var(--colorNeutralForeground1);
+  border-bottom: 1px solid var(--colorNeutralForeground2);
+}
+
+/* Cell Styling for Name/Package */
+.name-package-cell {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3; /* Adjust line height for spacing */
+  /* Ensure this wrapper itself handles overflow if needed, though td should handle it */
+  overflow: hidden;
+  /* flex: 1;
+  width: 100%; */
+  /* width: 100%; // Usually not needed if TD handles width */
+}
+
+.game-name-main {
+  font-weight: 500;
+  color: var(--colorNeutralForeground1);
+  /* Ensure truncation if name alone is too long */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-package-sub {
+  font-size: 11px; /* Smaller font size */
+  color: var(--colorNeutralForeground3); /* Grey color */
+  font-family: monospace;
+  margin-top: 2px; /* Small space between name and package */
+  /* Ensure truncation */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Remove specific game-package-cell styles that are now handled by game-package-sub */
+/* .game-package-cell { ... } */
+
+/* Ensure thumbnail cell aligns correctly */
+.game-thumbnail-cell {
+  width: 70px;
+  height: 70px;
+  padding: 5px; /* Adjust padding as needed */
+  display: flex; /* Use flex to center content vertically */
+  align-items: center;
+  justify-content: center;
+  /* Remove fixed height here if set on parent TR */
+}
+
+.game-thumbnail-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block; /* Remove extra space below image */
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.select-none {
+  user-select: none;
+}
+
+/* Filter Buttons Styles */
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+  margin-left: 16px;
+}
+
+.filter-buttons button {
+  padding: 4px 10px;
+  font-size: 0.85em;
+  background-color: #f8f9fa;
+  border: 1px solid #dadce0;
+  border-radius: 12px; /* More rounded */
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.filter-buttons button:hover {
+  background-color: #f1f3f4;
+  border-color: #c6c8cc;
+}
+
+.filter-buttons button.active {
+  background-color: #e8f0fe; /* Light blue */
+  border-color: #1a73e8;
+  color: #174ea6; /* Darker blue */
+  font-weight: 500;
+}
+
+/* Add Row Background Styles */
+.row-installed .game-name-main {
+  color: var(--colorBrandForeground1); /* Lighter green, slightly transparent */
+}
+/* Style for rows with available updates (Added) */
+.row-update-available .game-name-main {
+  color: var(--colorPaletteLightGreenForeground1); /* A slightly more noticeable light green */
+  font-weight: 600;
+}
+
+/* Standard hover for non-installed */
+/* .row-installed:hover {
+  background-color: var(--colorPaletteGreenBackground2);
+} */
+/* Standard hover for non-installed */
+/* .row-update-available:hover {
+  background-color: var(--colorPaletteGreenBackground2);
+} */
+
+.row-not-installed:hover,
+.row-installed:hover,
+.row-update-available:hover {
+  background-color: var(--colorNeutralBackground2);
+  cursor: pointer;
+}
+
+/* Resizer Styles */
+.resizer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 5px; /* Handle width */
+  background: rgba(0, 0, 0, 0.1); /* Subtle handle color */
+  cursor: col-resize;
+  user-select: none;
+  touch-action: none; /* Disable touch scrolling */
+  opacity: 0; /* Hide by default */
+  transition: opacity 0.2s;
+}
+
+.resizer:hover,
+.resizer.isResizing {
+  opacity: 1; /* Show on hover or when resizing */
+  background: #1a73e8; /* Highlight color */
+}
+
+.games-table th {
+  background-color: var(--colorNeutralBackground1);
+  z-index: 0;
+}
+
+/* Cell Styling for Version Column (Added) */
+.version-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Align vertically */
+  height: 100%;
+  line-height: 1.3;
+}
+
+.list-version-main {
+  font-weight: normal; /* Or match game-name-main if needed */
+  font-size: 1em;
+  /* Ensure truncation if needed */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.installed-version-info {
+  font-size: 11px; /* Match game-package-sub */
+  color: var(--colorNeutralForeground3); /* Match game-package-sub */
+  font-family: monospace; /* Match game-package-sub */
+  margin-top: 2px; /* Match game-package-sub */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
